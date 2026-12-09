@@ -3,73 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>제이솔루션 제주흙돼지 삼겹살 | 삼겹살·목살</title>
-  <style>
-    :root { color-scheme: light; --ink: #2a211c; --paper: #fff8ed; --rust: #9c361e; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Malgun Gothic", system-ui, sans-serif; line-height: 1.65; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-    .wrap { width: min(960px, calc(100% - 40px)); margin-inline: auto; }
-    header, footer { background: #261b16; color: var(--paper); }
-    nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .brand { font-size: 1.2rem; font-weight: 800; }
-    .links { display: flex; gap: 20px; }
-    .hero { padding-block: clamp(70px, 13vw, 150px); color: var(--paper); background: radial-gradient(ellipse at 90% 100%, #8e3d24, transparent 65%), #34201a; }
-    h1 { margin: 0; font-size: clamp(3rem, 10vw, 6.5rem); line-height: 1.12; letter-spacing: -.07em; }
-    .hero p { margin: 20px 0 30px; font-size: 1.1rem; }
-    .button { display: inline-block; padding: 10px 22px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 800; text-decoration: none; }
-    .button:hover { background: #ffe0ba; }
-    section { padding-block: clamp(44px, 8vw, 80px); }
-    h2 { margin: 0 0 24px; font-size: 2rem; letter-spacing: -.05em; }
-    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
-    .menu li { padding: 22px; background: #fffdf8; border: 1px solid #e1ccba; border-radius: 10px; }
-    h3, .menu p { margin: 0 0 8px; }
-    .price { color: var(--rust); font-weight: 800; }
-    #visit { background: #f4e5d6; }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
-    dt { font-weight: 800; }
-    dd { margin: 0; }
-    footer { padding-block: 22px; font-size: .9rem; }
-  </style>
+  <meta name="description" content="공덕역 인근 제주흙돼지 오겹살. 제주 직송 원육, 숯불 직화, 직원 구이 서비스와 단체 룸을 만나보세요.">
+  <title>제주흙돼지 오겹살 | 공덕역 회식·모임</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="reservation.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav class="wrap" aria-label="주 메뉴">
-      <a class="brand" href="#home">제이솔루션 제주흙돼지 삼겹살</a>
-      <div class="links"><a href="#menu">메뉴</a><a href="#visit">방문 안내</a></div>
+  <header class="header">
+    <nav class="wrap nav" aria-label="주 메뉴">
+      <a class="brand" href="#top">제주흙돼지 오겹살</a>
+      <div class="nav-links"><a href="#menu">메뉴</a><a href="#space">단체 룸</a><a href="#visit">오시는 길</a><a class="button" href="admin.html">관리자</a></div>
     </nav>
   </header>
-  <main id="home">
-    <section class="hero" aria-labelledby="shop-name">
+  <main id="top">
+    <section class="hero">
       <div class="wrap">
-        <h1 id="shop-name">제이솔루션 제주흙돼지 삼겹살</h1>
-        <p>노릇하게 구운 삼겹살에 잘 익은 김치 한 점.</p>
-        <a class="button" href="#menu">메뉴 보기</a>
+        <p class="accent">공덕역 · 제주 직송 · 숯불 직화</p>
+        <h1>제주흙돼지<br>오겹살</h1>
+        <p class="intro">제주에서 직송한 고기를 교차 숙성해 숯불에 굽습니다.<br>고기는 직원에게 맡기고 함께 온 분들과 편하게 즐기세요.</p>
+        <div class="actions"><a class="button primary" href="#reservation">예약 신청</a><a class="button" href="#menu">메뉴 보기</a></div>
       </div>
     </section>
-    <section id="menu" class="wrap" aria-labelledby="menu-title">
-      <h2 id="menu-title">대표 메뉴</h2>
-      <ul class="menu">
-        <li><h3>생삼겹살</h3><p>두툼하게 썬 삼겹살 · 180g</p><span class="price">15,000원</span></li>
-        <li><h3>생목살</h3><p>담백하고 촉촉한 목살 · 180g</p><span class="price">15,000원</span></li>
-        <li><h3>김치볶음밥</h3><p>잘 익은 김치와 고소한 김가루</p><span class="price">5,000원</span></li>
-      </ul>
+    <aside class="wrap event" id="event-banner" hidden>
+      <div><h2 id="event-title"></h2><p id="event-summary"></p></div>
+      <button class="button" type="button" id="event-open">이벤트 자세히</button>
+    </aside>
+    <section class="wrap section" aria-labelledby="quality-heading">
+      <h2 id="quality-heading">고기 한 점에 담은 정성</h2>
+      <div class="grid">
+        <article class="card"><h3>제주 직송과 교차 숙성</h3><p>제주에서 받은 원육을 매장에서 교차 숙성합니다.</p></article>
+        <article class="card"><h3>비장탄·참숯 직화</h3><p>직원이 자리에서 직접 구워 드립니다.</p></article>
+        <article class="card"><h3>직접 담근 파김치</h3><p>직접 담근 파김치와 특제 소스를 고기에 곁들여 보세요.</p></article>
+      </div>
     </section>
-    <section id="visit" aria-labelledby="visit-title">
-      <div class="wrap">
-        <h2 id="visit-title">방문 안내</h2>
-        <!-- 영업시간, 주소, 전화번호를 실제 매장 정보로 바꿔 주세요. -->
+    <section class="band" id="menu">
+      <div class="wrap section">
+        <h2>메뉴</h2>
+        <div class="actions filters" role="group" aria-label="메뉴 분류">
+          <button type="button" aria-pressed="true" data-filter="all">전체</button>
+          <button type="button" aria-pressed="false" data-filter="meat">고기</button>
+          <button type="button" aria-pressed="false" data-filter="meal">식사</button>
+          <button type="button" aria-pressed="false" data-filter="drinks">주류</button>
+        </div>
+        <ul class="grid menu" id="menu-items">
+          <li class="card" data-category="meat">숙성 삼겹살</li>
+          <li class="card" data-category="meat">목살</li>
+          <li class="card" data-category="meat">냉삼</li>
+          <li class="card" data-category="meat">껍데기</li>
+          <li class="card" data-category="meal">김치찌개</li>
+          <li class="card" data-category="meal">볶음밥</li>
+        </ul>
+        <p class="muted" id="menu-status" role="status">가격과 주류 메뉴는 매장에서 확인해 주세요.</p>
+      </div>
+    </section>
+    <section class="wrap section" id="space">
+      <h2>회식과 모임을 위한 단체 룸</h2>
+      <p class="muted">단체 룸과 주차가 가능합니다. 단체 문의 시 방문 날짜와 인원을 알려주세요.</p>
+      <a class="button" href="#booking">단체 회식 문의</a>
+      <div class="grid gallery" id="gallery"></div>
+      <p class="muted" id="gallery-empty">등록된 매장 사진이 없습니다.</p>
+    </section>
+    <section class="band" id="reviews">
+      <div class="wrap section">
+        <h2>고객 후기</h2>
+        <div class="grid" id="review-list"></div>
+        <p class="muted" id="reviews-empty">등록된 고객 후기가 없습니다.</p>
+        <a class="button" data-link="naverPlace" hidden>네이버 플레이스 후기 보기</a>
+      </div>
+    </section>
+    <section class="wrap section visit" id="visit">
+      <div>
+        <h2>오시는 길</h2>
         <dl>
-          <dt>영업시간</dt><dd>화–일 17:00–22:00 (월요일 휴무)</dd>
-          <dt>주소</dt><dd>매장 주소 입력</dd>
-          <dt>전화</dt><dd>매장 전화번호 입력</dd>
+          <dt>위치</dt><dd id="address">서울시 마포구 · 5호선 공덕역 인근</dd>
+          <dt>주차</dt><dd>가능</dd>
+          <dt>영업시간</dt><dd>월–토 11:00–23:00</dd>
+          <dt>브레이크타임</dt><dd>16:00–17:00</dd>
+          <dt>라스트오더</dt><dd>22:00</dd>
+          <dt>정기 휴무</dt><dd>매주 일요일</dd>
         </dl>
+        <div class="actions">
+          <a class="button" href="https://map.kakao.com/?q=%EA%B3%B5%EB%8D%95%EC%97%AD" id="station-map">카카오맵에서 공덕역 보기</a>
+          <a class="button" data-link="kakaoMap" hidden>카카오맵 매장 길찾기</a>
+          <a class="button" data-link="naverPlace" hidden>네이버 플레이스</a>
+        </div>
+      </div>
+      <div class="card booking" id="booking">
+        <h2>예약·단체 회식 문의</h2>
+        <p class="muted" id="booking-empty">홈페이지에서 예약을 신청할 수 있습니다.</p>
+        <div class="actions">
+          <a class="button primary" href="#reservation">예약 신청서 작성</a>
+          <a class="button primary" data-link="naverBooking" hidden>네이버 예약</a>
+          <a class="button" data-link="catchTable" hidden>캐치테이블</a>
+          <a class="button" data-link="phone" hidden>전화 예약·단체 문의</a>
+          <a class="button" data-link="groupInquiry" hidden>단체 회식 문의하기</a>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="reservation">
+      <div class="wrap section">
+        <h2>예약 신청</h2>
+        <p class="muted" id="reservation-timezone">방문 날짜와 시간은 한국 시간 기준으로 선택해 주세요.</p>
+        <form class="card form" id="reservation-form" method="post">
+          <label>예약자 성명 <input name="r_name" autocomplete="name" maxlength="60" required></label>
+          <label>예약일자 및 시간 <input name="r_date" type="datetime-local" aria-describedby="reservation-timezone" required></label>
+          <label>방문인원수 <input name="r_number" type="number" min="1" step="1" value="1" required></label>
+          <label>연락처 <input name="r_tel" type="tel" autocomplete="tel" maxlength="24" placeholder="010-1234-5678" required></label>
+          <label class="form-wide">기타참고사항 (선택) <textarea name="r_content" rows="4" maxlength="500"></textarea></label>
+          <button class="button primary" type="submit">예약 신청하기</button>
+          <p class="form-wide muted" id="reservation-message" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">동네삼겹 · 예시 홈페이지</div></footer>
+  <footer><div class="wrap nav"><span>제주흙돼지 오겹살 · 서울 마포구 공덕역 인근</span><a data-link="instagram" hidden>인스타그램</a></div></footer>
+  <dialog id="event-dialog" aria-labelledby="event-dialog-title">
+    <h2 id="event-dialog-title"></h2><p id="event-details"></p>
+    <form method="dialog"><button class="button primary">닫기</button></form>
+  </dialog>
+  <dialog id="gallery-dialog" aria-labelledby="gallery-caption">
+    <img id="gallery-image" alt=""><p id="gallery-caption"></p>
+    <form method="dialog"><button class="button primary">닫기</button></form>
+  </dialog>
 </body>
 </html>

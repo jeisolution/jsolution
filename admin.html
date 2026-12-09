@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예약 관리자 | 제주흙돼지 오겹살</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="firebase-config.js"></script>
+  <script defer src="reservation.js"></script>
+</head>
+<body>
+  <header class="header"><nav class="wrap nav" aria-label="관리자 메뉴">
+    <a class="brand" href="index.html">제주흙돼지 오겹살</a>
+    <a href="index.html">홈페이지</a>
+  </nav></header>
+  <main class="wrap section">
+    <h1 class="form-title">예약 관리자</h1>
+    <form class="card form" id="admin-login" method="post">
+      <label>관리자 이메일 <input name="email" type="email" autocomplete="username" required></label>
+      <label>비밀번호 <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="button primary">로그인</button>
+    </form>
+    <section id="admin-panel" hidden aria-label="예약 관리">
+      <div class="nav"><h2>예약 내역</h2><button class="button" id="admin-logout" type="button">로그아웃</button></div>
+      <form class="card form" id="admin-filters">
+        <label>이름·연락처·예약번호 <input name="search" type="search"></label>
+        <label>조회 기준 <select name="field"><option value="r_date">방문일</option><option value="rs_date">신청일</option></select></label>
+        <label>시작일 <input name="from" type="date"></label>
+        <label>종료일 <input name="to" type="date"></label>
+        <label>예약 상태 <select name="status"><option value="">전체</option><option value="r">예약중</option><option value="c">예약취소</option><option value="u">예약사용완료</option></select></label>
+        <label>정렬 <select name="sort"><option value="desc">최신순</option><option value="asc">오래된순</option></select></label>
+        <button class="button" type="reset">필터 초기화</button>
+      </form>
+      <p id="admin-count" role="status"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="예약 내역 표">
+        <table><thead><tr><th>예약번호</th><th>성명</th><th>방문일시</th><th>신청일시</th><th>인원</th><th>연락처</th><th>상태</th><th>기타참고사항</th></tr></thead><tbody id="admin-rows"></tbody></table>
+      </div>
+    </section>
+    <p id="admin-message" class="muted" role="status"></p>
+  </main>
+</body>
+</html>
