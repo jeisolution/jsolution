@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네삼겹 | 삼겹살·목살</title>
+  <style>
+    :root { color-scheme: light; --ink: #2a211c; --paper: #fff8ed; --rust: #9c361e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Malgun Gothic", system-ui, sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(960px, calc(100% - 40px)); margin-inline: auto; }
+    header, footer { background: #261b16; color: var(--paper); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .brand { font-size: 1.2rem; font-weight: 800; }
+    .links { display: flex; gap: 20px; }
+    .hero { padding-block: clamp(70px, 13vw, 150px); color: var(--paper); background: radial-gradient(ellipse at 90% 100%, #8e3d24, transparent 65%), #34201a; }
+    h1 { margin: 0; font-size: clamp(3rem, 10vw, 6.5rem); line-height: 1.12; letter-spacing: -.07em; }
+    .hero p { margin: 20px 0 30px; font-size: 1.1rem; }
+    .button { display: inline-block; padding: 10px 22px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 800; text-decoration: none; }
+    .button:hover { background: #ffe0ba; }
+    section { padding-block: clamp(44px, 8vw, 80px); }
+    h2 { margin: 0 0 24px; font-size: 2rem; letter-spacing: -.05em; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
+    .menu li { padding: 22px; background: #fffdf8; border: 1px solid #e1ccba; border-radius: 10px; }
+    h3, .menu p { margin: 0 0 8px; }
+    .price { color: var(--rust); font-weight: 800; }
+    #visit { background: #f4e5d6; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+    dt { font-weight: 800; }
+    dd { margin: 0; }
+    footer { padding-block: 22px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="주 메뉴">
+      <a class="brand" href="#home">동네삼겹</a>
+      <div class="links"><a href="#menu">메뉴</a><a href="#visit">방문 안내</a></div>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="shop-name">
+      <div class="wrap">
+        <h1 id="shop-name">동네삼겹</h1>
+        <p>노릇하게 구운 삼겹살에 잘 익은 김치 한 점.</p>
+        <a class="button" href="#menu">메뉴 보기</a>
+      </div>
+    </section>
+    <section id="menu" class="wrap" aria-labelledby="menu-title">
+      <h2 id="menu-title">대표 메뉴</h2>
+      <ul class="menu">
+        <li><h3>생삼겹살</h3><p>두툼하게 썬 삼겹살 · 180g</p><span class="price">15,000원</span></li>
+        <li><h3>생목살</h3><p>담백하고 촉촉한 목살 · 180g</p><span class="price">15,000원</span></li>
+        <li><h3>김치볶음밥</h3><p>잘 익은 김치와 고소한 김가루</p><span class="price">5,000원</span></li>
+      </ul>
+    </section>
+    <section id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 id="visit-title">방문 안내</h2>
+        <!-- 영업시간, 주소, 전화번호를 실제 매장 정보로 바꿔 주세요. -->
+        <dl>
+          <dt>영업시간</dt><dd>화–일 17:00–22:00 (월요일 휴무)</dd>
+          <dt>주소</dt><dd>매장 주소 입력</dd>
+          <dt>전화</dt><dd>매장 전화번호 입력</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">동네삼겹 · 예시 홈페이지</div></footer>
+</body>
+</html>
