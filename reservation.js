@@ -1,5 +1,6 @@
 const byReservationId = (id) => document.getElementById(id);
 const reservationForm = byReservationId("reservation-form");
+const checkForm = byReservationId("reservation-check-form");
 const loginForm = byReservationId("admin-login");
 const statusLabels = { r: "예약중", c: "예약취소", u: "예약사용완료" };
 const koreaDateTime = new Intl.DateTimeFormat("sv-SE", {
@@ -59,23 +60,68 @@ if (reservationForm) {
     try {
       const { store, db } = await connectFirebase();
       const ref = store.doc(store.collection(db, "reservation"));
-      await store.setDoc(ref, {
+      const summaryRef = store.doc(db, "reservation_confirmation", ref.id);
+      const visit = store.Timestamp.fromDate(date);
+      const batch = store.writeBatch(db);
+      batch.set(ref, {
         idx: ref.id,
         r_name: name,
-        r_date: store.Timestamp.fromDate(date),
+        r_date: visit,
         rs_date: store.serverTimestamp(),
         r_number: count,
         r_tel: phone,
         r_status: "r",
         r_content: String(fields.get("r_content")).trim()
       });
+      batch.set(summaryRef, { r_date: visit, r_number: count });
+      await batch.commit();
       reservationForm.reset();
       refreshMinimum();
       message.textContent = `예약 신청이 접수되었습니다. 예약번호는 ${ref.id}입니다.`;
+      checkForm.elements.idx.value = ref.id;
+      window.location.hash = "reservation-check";
+      byReservationId("reservation-check-title").focus();
+      checkForm.requestSubmit();
     } catch {
       message.textContent = "예약 신청을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.";
     } finally {
       submit.disabled = false;
+    }
+  });
+}
+
+if (checkForm) {
+  const input = checkForm.elements.idx;
+  const result = byReservationId("reservation-check-result");
+  const message = byReservationId("reservation-check-message");
+  let lookup = 0;
+  input.addEventListener("input", () => {
+    lookup += 1;
+    result.hidden = true;
+    message.textContent = "";
+  });
+  checkForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const id = input.value.trim();
+    const currentLookup = ++lookup;
+    result.hidden = true;
+    message.textContent = "예약을 조회하고 있습니다.";
+    try {
+      const { store, db } = await connectFirebase();
+      const snapshot = await store.getDocFromServer(store.doc(db, "reservation_confirmation", id));
+      if (currentLookup !== lookup) return;
+      if (!snapshot.exists()) {
+        message.textContent = "예약을 찾을 수 없습니다. 예약번호를 확인해 주세요.";
+        return;
+      }
+      const data = snapshot.data();
+      byReservationId("checked-idx").textContent = id;
+      byReservationId("checked-date").textContent = koreaDateTime.format(data.r_date.toDate());
+      byReservationId("checked-count").textContent = `${data.r_number}명`;
+      result.hidden = false;
+      message.textContent = "예약 신청 내역을 확인했습니다. 다시 조회하려면 예약번호를 보관해 주세요.";
+    } catch {
+      if (currentLookup === lookup) message.textContent = "예약을 조회하지 못했습니다. 잠시 후 다시 시도해 주세요.";
     }
   });
 }

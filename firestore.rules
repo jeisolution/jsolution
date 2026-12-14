@@ -27,8 +27,25 @@ service cloud.firestore {
           && data.r_content is string && data.r_content.size() <= 500;
       }
 
-      allow create: if validSubmission();
+      allow create: if validSubmission()
+        && id.matches('[A-Za-z0-9]{20}')
+        && existsAfter(/databases/$(database)/documents/reservation_confirmation/$(id));
       allow read: if isAdmin();
+    }
+
+    match /reservation_confirmation/{id} {
+      function matchesNewReservation() {
+        let reservationPath = /databases/$(database)/documents/reservation/$(id);
+        let summary = request.resource.data;
+        let reservation = getAfter(reservationPath).data;
+        return !exists(reservationPath)
+          && summary.keys().hasOnly(['r_date', 'r_number'])
+          && summary.r_date == reservation.r_date
+          && summary.r_number == reservation.r_number;
+      }
+
+      allow create: if matchesNewReservation();
+      allow get: if id.matches('[A-Za-z0-9]{20}');
     }
   }
 }

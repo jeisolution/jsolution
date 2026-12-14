@@ -14,7 +14,7 @@
   <header class="header">
     <nav class="wrap nav" aria-label="주 메뉴">
       <a class="brand" href="#top">제주흙돼지 오겹살</a>
-      <div class="nav-links"><a href="#menu">메뉴</a><a href="#space">단체 룸</a><a href="#visit">오시는 길</a><a class="button" href="admin.html">관리자</a></div>
+      <div class="nav-links"><a href="#menu">메뉴</a><a href="#space">단체 룸</a><a href="#visit">오시는 길</a><a class="button primary" href="#reservation">예약신청</a><a class="button" href="#reservation-check">예약확인</a><a class="button" href="admin.html">관리자화면</a></div>
     </nav>
   </header>
   <main id="top">
@@ -116,6 +116,20 @@
           <p class="form-wide muted" id="reservation-message" role="status"></p>
         </form>
       </div>
+    </section>
+    <section class="wrap section" id="reservation-check">
+      <h2 id="reservation-check-title" tabindex="-1">예약확인</h2>
+      <p class="muted">신청 후 발급된 예약번호를 입력해 주세요.</p>
+      <form class="card form" id="reservation-check-form" method="post">
+        <label>예약번호 <input name="idx" autocomplete="off" autocapitalize="off" minlength="20" maxlength="20" pattern="[A-Za-z0-9]{20}" required></label>
+        <button class="button primary" type="submit">예약 조회</button>
+        <p class="form-wide muted" id="reservation-check-message" role="status"></p>
+        <dl class="form-wide" id="reservation-check-result" hidden>
+          <dt>예약번호</dt><dd id="checked-idx"></dd>
+          <dt>방문일시</dt><dd id="checked-date"></dd>
+          <dt>방문인원</dt><dd id="checked-count"></dd>
+        </dl>
+      </form>
     </section>
   </main>
   <footer><div class="wrap nav"><span>제주흙돼지 오겹살 · 서울 마포구 공덕역 인근</span><a data-link="instagram" hidden>인스타그램</a></div></footer>
